@@ -1,0 +1,1404 @@
+﻿@{
+    ViewBag.Title = "Cabinet dentaire B&B - Your Smile, Our Passion";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+        box-sizing: border-box;
+}
+
+:root {
+        --primary: #1e40af;
+        --primary-light: #3b82f6;
+        --primary-dark: #1e3a8a;
+        --accent: #0ea5e9;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+        --bg-white: #ffffff;
+        --bg-gray: #f8fafc;
+        --bg-light: #f1f5f9;
+    }
+
+    html {
+        scroll-behavior: smooth;
+}
+
+body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background-color: var(--bg-white);
+        color: var(--text-primary);
+        line-height: 1.7;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar-modern {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: var(--bg-white);
+        border-bottom: 1px solid var(--border);
+        transition: all 0.3s ease;
+    }
+
+    .navbar-modern.scrolled {
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+        gap: 0.875rem;
+        text-decoration: none;
+        color: var(--text-primary);
+}
+
+.navbar-logo {
+        width: 36px;
+        height: 36px;
+        background: var(--primary);
+        border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+        color: white;
+    font-weight: 700;
+        font-size: 1rem;
+}
+
+.navbar-title {
+        font-size: 1.125rem;
+    font-weight: 600;
+        color: var(--text-primary);
+        letter-spacing: -0.01em;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+        gap: 2.5rem;
+        flex-direction: row;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+}
+
+.navbar-link {
+    text-decoration: none;
+        color: var(--text-secondary);
+        font-weight: 500;
+        font-size: 0.9375rem;
+        transition: color 0.2s ease;
+        white-space: nowrap;
+}
+
+.navbar-link:hover {
+        color: var(--primary);
+}
+
+.navbar-cta {
+        padding: 0.625rem 1.5rem;
+        background: var(--primary);
+        color: white;
+    border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.875rem;
+    cursor: pointer;
+        transition: background 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+        white-space: nowrap;
+}
+
+.navbar-cta:hover {
+        background: var(--primary-dark);
+}
+
+    .navbar-toggle {
+    display: none;
+    background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--text-secondary);
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+
+    .navbar-mobile {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-white);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        border-top: 1px solid var(--border);
+        padding: 1.5rem 2rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .navbar-mobile.active {
+        display: flex;
+    }
+
+    .navbar-mobile .navbar-link,
+    .navbar-mobile .navbar-cta {
+    width: 100%;
+        text-align: center;
+        padding: 0.75rem;
+        border-radius: 6px;
+    }
+
+    .navbar-mobile .navbar-link:hover {
+        background: var(--bg-gray);
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero-section {
+        min-height: 90vh;
+        background: url('https://videos.openai.com/az/vg-assets/task_01ka275veaesyv93hgbe6vtmpp%2F1763158806_img_1.webp?se=2025-11-20T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&skoid=8ebb0df1-a278-4e2e-9c20-f2d373479b3a&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-11-14T01%3A48%3A57Z&ske=2025-11-21T01%3A53%3A57Z&sks=b&skv=2024-08-04&sig=posF5oY8oMBcGXPbaP6EPXen0D9v5iFOjbIGFSZbYA8%3D&ac=oaivgprodscus2') center center / cover no-repeat;
+    display: flex;
+    align-items: center;
+        padding: 120px 0 80px;
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(30, 64, 175, 0.5) 100%);
+        z-index: 0;
+        animation: heroOverlay 15s ease-in-out infinite;
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(30, 64, 175, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
+        animation: heroGlow 20s ease-in-out infinite;
+        z-index: 0;
+    }
+
+    @@keyframes heroOverlay {
+        0%, 100% {
+            opacity: 0.85;
+        }
+        50% {
+            opacity: 0.75;
+        }
+    }
+
+    @@keyframes heroGlow {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+    }
+
+    .hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-content {
+        color: white;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 0.375rem 0.875rem;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 4px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: white;
+        letter-spacing: 0.02em;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-title {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 700;
+    line-height: 1.1;
+        margin-bottom: 1.5rem;
+        color: white;
+        letter-spacing: -0.02em;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-description {
+        font-size: 1.125rem;
+        line-height: 1.8;
+        margin-bottom: 2.5rem;
+        color: rgba(255, 255, 255, 0.95);
+        max-width: 540px;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 3rem;
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-stat {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero-stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+        color: white;
+        margin-bottom: 0.25rem;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-stat-label {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
+    }
+
+    /* Booking Card */
+.booking-card {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        position: relative;
+        z-index: 1;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .booking-card-header {
+        margin-bottom: 2rem;
+    }
+
+    .booking-card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.01em;
+    }
+
+    .booking-card-subtitle {
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-select {
+    width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 0.9375rem;
+        transition: all 0.2s ease;
+        background: var(--bg-white);
+        font-family: inherit;
+        color: var(--text-primary);
+}
+
+.form-input:focus,
+.form-select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+}
+
+.form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .btn-submit {
+    width: 100%;
+        padding: 0.875rem;
+        background: var(--primary);
+        color: white;
+    border: none;
+        border-radius: 6px;
+        font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+        transition: background 0.2s ease;
+        margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover {
+        background: var(--primary-dark);
+    }
+
+    /* ========== SECTION STYLING ========== */
+.section {
+        padding: 6rem 0;
+}
+
+.section-header {
+    text-align: center;
+        max-width: 700px;
+        margin: 0 auto 4rem;
+    }
+
+    .section-badge {
+        display: inline-block;
+        padding: 0.375rem 0.875rem;
+        background: var(--bg-light);
+        color: var(--text-secondary);
+        border-radius: 4px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        letter-spacing: 0.02em;
+}
+
+.section-title {
+        font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+}
+
+.section-description {
+        font-size: 1.0625rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+    }
+
+    /* ========== SERVICES SECTION ========== */
+    .services-section {
+        background: var(--bg-white);
+}
+
+.services-grid {
+    display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+}
+
+.service-card {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 2rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .service-card:hover {
+        border-color: var(--primary);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .service-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--bg-light);
+        border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+        color: var(--primary);
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+}
+
+.service-title {
+        font-size: 1.25rem;
+    font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.01em;
+    }
+
+    .service-description {
+        color: var(--text-secondary);
+        line-height: 1.7;
+        font-size: 0.9375rem;
+    }
+
+    /* ========== CLINIC SPACE SECTION ========== */
+    .clinic-space-section {
+        background: var(--bg-gray);
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+    }
+
+    .gallery-item {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: var(--bg-light);
+    }
+
+    .gallery-item:hover {
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+    }
+
+    .gallery-placeholder {
+        width: 100%;
+        height: 100%;
+        background: var(--bg-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-size: 2.5rem;
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        padding: 1.5rem;
+        color: white;
+        transform: translateY(100%);
+        transition: transform 0.2s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+        transform: translateY(0);
+    }
+
+    /* ========== CLINIC IMAGES GALLERY SECTION ========== */
+    .clinic-images-section {
+        background: var(--bg-white);
+        padding: 6rem 0;
+    }
+
+    .clinic-images-grid {
+    display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+    }
+
+    .clinic-image-card {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: var(--bg-light);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .clinic-image-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary);
+    }
+
+    .clinic-image-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .clinic-image-card:hover img {
+        transform: scale(1.1);
+    }
+
+    .clinic-image-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent);
+        padding: 2rem;
+        color: white;
+        transform: translateY(20px);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    .clinic-image-card:hover .clinic-image-overlay {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .clinic-image-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .clinic-image-description {
+        font-size: 0.9375rem;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+
+    .clinic-image-placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-gray) 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-size: 3rem;
+        position: relative;
+    }
+
+    .clinic-image-placeholder::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        opacity: 0.5;
+    }
+
+    .clinic-image-placeholder span {
+        position: relative;
+        z-index: 1;
+    }
+
+    .clinic-image-placeholder-text {
+        position: relative;
+        z-index: 1;
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    /* ========== DOCTORS SECTION ========== */
+    .doctors-section {
+        background: var(--bg-white);
+    }
+
+    .doctors-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        margin-top: 3rem;
+}
+
+.doctor-card {
+    text-align: center;
+        background: var(--bg-white);
+        border-radius: 12px;
+        padding: 2.5rem 2rem;
+        border: 1px solid var(--border);
+        transition: all 0.2s ease;
+    }
+
+    .doctor-card:hover {
+        border-color: var(--primary);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .doctor-image {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+    object-fit: cover;
+        margin: 0 auto 1.5rem;
+        border: 3px solid var(--border);
+        transition: all 0.2s ease;
+    }
+
+    .doctor-card:hover .doctor-image {
+        border-color: var(--primary);
+}
+
+.doctor-name {
+        font-size: 1.375rem;
+    font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.01em;
+    }
+
+    .doctor-specialty {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.9375rem;
+        margin-bottom: 1rem;
+    }
+
+    .doctor-bio {
+        color: var(--text-secondary);
+        line-height: 1.7;
+        font-size: 0.9375rem;
+    }
+
+    /* ========== CONTACT SECTION ========== */
+    .contact-section {
+        background: var(--bg-gray);
+    }
+
+    .contact-grid {
+    display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .contact-card {
+        background: var(--bg-white);
+        padding: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+
+    .contact-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--bg-light);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+        color: var(--primary);
+        font-size: 1.5rem;
+    }
+
+    .contact-card h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: var(--text-primary);
+    }
+
+    .contact-card p {
+        color: var(--text-secondary);
+        line-height: 1.7;
+        font-size: 0.9375rem;
+    }
+
+    .map-container {
+        margin-top: 3rem;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        height: 400px;
+        background: var(--bg-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+}
+
+/* ========== FOOTER ========== */
+    .footer {
+        background: var(--text-primary);
+        color: white;
+        padding: 4rem 0 2rem;
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+    }
+
+    .footer-brand {
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-logo {
+    display: flex;
+    align-items: center;
+        gap: 0.875rem;
+        margin-bottom: 1rem;
+    }
+
+    .footer-description {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.7;
+        font-size: 0.9375rem;
+}
+
+.footer-heading {
+        font-size: 1rem;
+    font-weight: 600;
+        margin-bottom: 1rem;
+        color: white;
+}
+
+    .footer-links {
+    list-style: none;
+}
+
+    .footer-links li {
+        margin-bottom: 0.75rem;
+}
+
+.footer-link {
+        color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+        transition: color 0.2s ease;
+        font-size: 0.9375rem;
+}
+
+.footer-link:hover {
+        color: white;
+}
+
+.footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 3rem;
+        padding-top: 2rem;
+    text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.875rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@@media (max-width: 1024px) {
+        .hero-container {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .hero-stats {
+            flex-wrap: wrap;
+            gap: 2rem;
+    }
+}
+
+@@media (max-width: 768px) {
+    .navbar-nav {
+        display: none;
+    }
+
+        .navbar-toggle {
+            display: block;
+        }
+
+        .navbar-container {
+            position: relative;
+        }
+
+        .hero-section {
+            min-height: auto;
+            padding: 100px 0 60px;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .services-grid,
+        .doctors-grid {
+        grid-template-columns: 1fr;
+    }
+
+        .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+        .form-row {
+        grid-template-columns: 1fr;
+    }
+
+        .hero-stats {
+            gap: 1.5rem;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .navbar-container {
+            padding: 1rem 1.5rem;
+        }
+
+        .hero-container {
+            padding: 0 1.5rem;
+        }
+
+        .booking-card {
+            padding: 2rem 1.5rem;
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+    }
+</style>
+
+<!-- Navbar -->
+<nav class="navbar-modern" id="navbar">
+    <div class="navbar-container">
+        <a href="#home" class="navbar-brand">
+            <div class="navbar-logo">B&B</div>
+            <span class="navbar-title">Cabinet Dentaire B&B</span>
+        </a>
+        <div class="navbar-nav">
+            <a href="#home" class="navbar-link">Home</a>
+            <a href="#services" class="navbar-link">Services</a>
+            <a href="#clinic-gallery" class="navbar-link">Our Clinic</a>
+            <a href="#doctors" class="navbar-link">Doctors</a>
+            <a href="#contact" class="navbar-link">Contact</a>
+            <a href="#booking" class="navbar-cta">Book Appointment</a>
+        </div>
+        <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle menu">
+            <span class="material-symbols-outlined">menu</span>
+                </button>
+        <div class="navbar-mobile" id="navbarMobile">
+            <a href="#home" class="navbar-link">Home</a>
+            <a href="#services" class="navbar-link">Services</a>
+            <a href="#clinic-gallery" class="navbar-link">Our Clinic</a>
+            <a href="#doctors" class="navbar-link">Doctors</a>
+            <a href="#contact" class="navbar-link">Contact</a>
+            <a href="#booking" class="navbar-cta">Book Appointment</a>
+        </div>
+                </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section" id="home">
+    <div class="hero-container">
+        <div class="hero-content">
+            <span class="hero-badge">PREMIER DENTAL CARE</span>
+            <h1 class="hero-title">Excellence in Dental Health</h1>
+            <p class="hero-description">
+                Cabinet Dentaire B&B combines advanced dental technology with compassionate care. We are committed to providing exceptional dental services in a professional and comfortable environment.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">15+</div>
+                    <div class="hero-stat-label">Years Experience</div>
+                            </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">10K+</div>
+                    <div class="hero-stat-label">Happy Patients</div>
+                            </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">98%</div>
+                    <div class="hero-stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+        <div class="booking-card" id="booking">
+            <div class="booking-card-header">
+                <h2 class="booking-card-title">Book Your Appointment</h2>
+                <p class="booking-card-subtitle">Schedule your visit online</p>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label for="FullName" class="form-label">Full Name</label>
+                    <input type="text" id="FullName" class="form-input" placeholder="John Doe" required />
+                </div>
+                <div class="form-group">
+                    <label for="PhoneNumber" class="form-label">Phone Number</label>
+                    <input type="tel" id="PhoneNumber" class="form-input" placeholder="(123) 456-7890" required />
+                </div>
+                <div class="form-group">
+                    <label for="Email" class="form-label">Email Address</label>
+                    <input type="email" id="Email" class="form-input" placeholder="john@example.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="Service" class="form-label">Service</label>
+                    <select id="Service" class="form-select" required>
+                        <option value="">Select a service</option>
+                                    <option>General Check-up</option>
+                                    <option>Teeth Cleaning</option>
+                                    <option>Cosmetic Consultation</option>
+                                    <option>Orthodontic Consultation</option>
+                        <option>Dental Implants</option>
+                        <option>Root Canal Therapy</option>
+                        <option>Pediatric Dentistry</option>
+                                </select>
+                            </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="Date" class="form-label">Date</label>
+                        <input type="date" id="Date" class="form-input" required />
+                                </div>
+                    <div class="form-group">
+                        <label for="Time" class="form-label">Time</label>
+                        <input type="time" id="Time" class="form-input" required />
+                                </div>
+                            </div>
+                <button type="submit" class="btn-submit">
+                                Request Appointment
+                            </button>
+                        </form>
+                </div>
+            </div>
+        </section>
+
+<!-- Services Section -->
+<section class="section services-section" id="services">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+        <div class="section-header">
+            <span class="section-badge">OUR SERVICES</span>
+            <h2 class="section-title">Comprehensive Dental Care</h2>
+            <p class="section-description">
+                We offer a complete range of dental services to meet all your oral health needs with precision and care.
+                    </p>
+                </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-symbols-outlined">medical_services</span>
+                        </div>
+                <h3 class="service-title">General Dentistry</h3>
+                <p class="service-description">
+                    Routine check-ups, professional cleanings, fillings, and preventive care to maintain optimal oral health.
+                        </p>
+                    </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-symbols-outlined">spa</span>
+                        </div>
+                <h3 class="service-title">Cosmetic Dentistry</h3>
+                <p class="service-description">
+                    Enhance your smile with teeth whitening, veneers, bonding, and other aesthetic treatments.
+                        </p>
+                    </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-symbols-outlined">straighten</span>
+                        </div>
+                <h3 class="service-title">Orthodontics</h3>
+                <p class="service-description">
+                    Modern braces and clear aligners to straighten your teeth and achieve a perfectly aligned smile.
+                        </p>
+                    </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-symbols-outlined">child_care</span>
+                        </div>
+                <h3 class="service-title">Pediatric Dentistry</h3>
+                <p class="service-description">
+                    Gentle, friendly dental care designed specifically for children to ensure positive experiences.
+                        </p>
+                    </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-symbols-outlined">healing</span>
+                        </div>
+                <h3 class="service-title">Dental Implants</h3>
+                <p class="service-description">
+                    Permanent, natural-looking solutions for missing teeth that restore both function and aesthetics.
+                        </p>
+                    </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-symbols-outlined">emergency</span>
+                        </div>
+                <h3 class="service-title">Root Canal Therapy</h3>
+                <p class="service-description">
+                    Expert endodontic treatment to relieve pain and save your natural tooth from extraction.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- Clinic Images Gallery Section -->
+<section class="clinic-images-section" id="clinic-gallery">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+        <div class="section-header">
+            <span class="section-badge">OUR CLINIC</span>
+            <h2 class="section-title">Modern Facilities & Spaces</h2>
+            <p class="section-description">
+                Take a virtual tour of our state-of-the-art dental clinic, designed with your comfort and well-being in mind.
+                    </p>
+                </div>
+        <div class="clinic-images-grid">
+            <div class="clinic-image-card">
+                <div class="clinic-image-placeholder">
+                    <span class="material-symbols-outlined">local_hospital</span>
+                    <div class="clinic-image-placeholder-text">Reception Area</div>
+                </div>
+                <div class="clinic-image-overlay">
+                    <h3 class="clinic-image-title">Reception Area</h3>
+                    <p class="clinic-image-description">Welcoming and comfortable waiting space with modern amenities</p>
+                </div>
+            </div>
+            <div class="clinic-image-card">
+                <div class="clinic-image-placeholder">
+                    <span class="material-symbols-outlined">science</span>
+                    <div class="clinic-image-placeholder-text">Treatment Room</div>
+                </div>
+                <div class="clinic-image-overlay">
+                    <h3 class="clinic-image-title">Treatment Rooms</h3>
+                    <p class="clinic-image-description">State-of-the-art equipment and technology for optimal care</p>
+                </div>
+            </div>
+            <div class="clinic-image-card">
+                <div class="clinic-image-placeholder">
+                    <span class="material-symbols-outlined">meeting_room</span>
+                    <div class="clinic-image-placeholder-text">Consultation Room</div>
+                </div>
+                <div class="clinic-image-overlay">
+                    <h3 class="clinic-image-title">Consultation Room</h3>
+                    <p class="clinic-image-description">Private space for detailed consultations and treatment planning</p>
+                </div>
+            </div>
+            <div class="clinic-image-card">
+                <div class="clinic-image-placeholder">
+                    <span class="material-symbols-outlined">cleaning_services</span>
+                    <div class="clinic-image-placeholder-text">Sterilization Area</div>
+                </div>
+                <div class="clinic-image-overlay">
+                    <h3 class="clinic-image-title">Sterilization Area</h3>
+                    <p class="clinic-image-description">Highest standards of hygiene and safety protocols</p>
+                </div>
+            </div>
+            <div class="clinic-image-card">
+                <div class="clinic-image-placeholder">
+                    <span class="material-symbols-outlined">medical_information</span>
+                    <div class="clinic-image-placeholder-text">X-Ray Room</div>
+                </div>
+                <div class="clinic-image-overlay">
+                    <h3 class="clinic-image-title">X-Ray & Imaging</h3>
+                    <p class="clinic-image-description">Advanced digital imaging technology for accurate diagnosis</p>
+                </div>
+            </div>
+            <div class="clinic-image-card">
+                <div class="clinic-image-placeholder">
+                    <span class="material-symbols-outlined">spa</span>
+                    <div class="clinic-image-placeholder-text">Relaxation Area</div>
+                </div>
+                <div class="clinic-image-overlay">
+                    <h3 class="clinic-image-title">Relaxation Area</h3>
+                    <p class="clinic-image-description">Comfortable space designed to ease patient anxiety</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Clinic Space Section -->
+<section class="section clinic-space-section" id="clinic">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+        <div class="section-header">
+            <span class="section-badge">FACILITIES</span>
+            <h2 class="section-title">Advanced Equipment</h2>
+            <p class="section-description">
+                Our clinic features the latest in dental technology to ensure the best possible care for our patients.
+                        </p>
+                    </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span class="material-symbols-outlined">local_hospital</span>
+                </div>
+                <div class="gallery-overlay">
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem;">Reception Area</h3>
+                    <p style="font-size: 0.875rem; opacity: 0.9;">Welcoming and comfortable waiting space</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span class="material-symbols-outlined">science</span>
+                </div>
+                <div class="gallery-overlay">
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem;">Treatment Rooms</h3>
+                    <p style="font-size: 0.875rem; opacity: 0.9;">State-of-the-art equipment and technology</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span class="material-symbols-outlined">meeting_room</span>
+                </div>
+                <div class="gallery-overlay">
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem;">Consultation Room</h3>
+                    <p style="font-size: 0.875rem; opacity: 0.9;">Private space for detailed consultations</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span class="material-symbols-outlined">cleaning_services</span>
+                </div>
+                <div class="gallery-overlay">
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem;">Sterilization Area</h3>
+                    <p style="font-size: 0.875rem; opacity: 0.9;">Highest standards of hygiene and safety</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Doctors Section -->
+<section class="section doctors-section" id="doctors">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+        <div class="section-header">
+            <span class="section-badge">OUR TEAM</span>
+            <h2 class="section-title">Expert Doctors</h2>
+            <p class="section-description">
+                Our highly qualified and experienced dental professionals are dedicated to providing exceptional care.
+            </p>
+        </div>
+        <div class="doctors-grid">
+            <div class="doctor-card">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7QG40CSvI_lkmMZsjnMRZ3XbJzHhxnFrMBdR95Ix4qNhTW6uKmI0TdEruHDFROyMe0wi0iecz6xWfoFQEknPJvTID9X4YsszQSOKF8HPlXBPB0FFIT1SFyxR5xbtSQeSxpnA7JPZsKWZlOVzDDvs_MoefYbaELgrRkCQkdPmyIJfBT8UBMjVEcrICS8xR6eZJZrdHB5VGE2zO52MqZ9haOoeh4zl4xONAP-kSgOq1bVh2VcCSvz9WWxwwQSdkROEIdBePrupD3xg"
+                     alt="Dr. Audrey Breton" class="doctor-image" />
+                <h3 class="doctor-name">Dr. Audrey Breton</h3>
+                <p class="doctor-specialty">General & Cosmetic Dentistry</p>
+                <p class="doctor-bio">
+                    With over 15 years of experience, Dr. Breton specializes in creating beautiful, healthy smiles through advanced cosmetic and restorative procedures.
+                </p>
+            </div>
+            <div class="doctor-card">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMf0UXIhYWjBRkpo9nUD-cLTEyxjKk2WWNWOkQt90MiTOYIXKH_s9RBFJUyk12M_UpEGEYR5nsIP0_HZoD02hPwlRuLvG7zFQGOQnsgYw1nh4NjmDELU2U_tDMuZ3nkY8X321EG1BZ7vRsh2a7rjjA4HQ7cPHPWbgr1951EJWgk20fIViB-Z_Yo5AfNUYWru3ErKvOU9g-T1EmnzZYIJ1TyYOPkm2SjwcSi_BAXTClMIVS_YCfzb8lp720nLfSoNsXnsvFgfjul1U"
+                     alt="Dr. Leo Bernard" class="doctor-image" />
+                <h3 class="doctor-name">Dr. Leo Bernard</h3>
+                <p class="doctor-specialty">Orthodontist</p>
+                <p class="doctor-bio">
+                    Dr. Bernard is a leading orthodontist specializing in modern orthodontic solutions, helping patients of all ages achieve perfectly aligned smiles.
+                        </p>
+                    </div>
+            <div class="doctor-card">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdRDw3bvfjPBM7C7iGxpP1Ot4sjKzeVmRwsADZZdGtt7UfTiNbhUVW2wPQ5dRS_cUZC5FzEcIL9et0Dx0RhIhR_SpeLOE_OnB8Yjrztr7Q9W75lR3dG3IjvMytxMELb114aDmyjDCcEMS1-YWquy7oac_yd14MwMfYnLT1BmHCPo1ME274hddKMppRZyTzQ_8oYSvnYZdPa2Y6vnBtCA4CFAuzBZac06hGDOTKMVe8_iPwcNj2o-Fc5BoyYY4waHWNmviOz-cfvn4"
+                     alt="Dr. Chloe Dubois" class="doctor-image" />
+                <h3 class="doctor-name">Dr. Chloe Dubois</h3>
+                <p class="doctor-specialty">Pediatric Dentist</p>
+                <p class="doctor-bio">
+                    Dr. Dubois has a special passion for pediatric dentistry, ensuring a positive and comfortable experience for our youngest patients.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- Contact Section -->
+<section class="section contact-section" id="contact">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+        <div class="section-header">
+            <span class="section-badge">CONTACT US</span>
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-description">
+                We're here to help you achieve your best smile. Visit our clinic or contact us to schedule your appointment.
+            </p>
+                        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <span class="material-symbols-outlined">location_on</span>
+                        </div>
+                <h3>Address</h3>
+                <p>123 Dental Street<br />Smileville, 12345<br />City, Country</p>
+                        </div>
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <span class="material-symbols-outlined">call</span>
+                    </div>
+                <h3>Phone</h3>
+                <p>(123) 456-7890<br />Emergency: (123) 456-7891</p>
+                </div>
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <span class="material-symbols-outlined">schedule</span>
+                </div>
+                <h3>Hours</h3>
+                <p>Mon - Fri: 9:00 AM - 6:00 PM<br />Sat: 10:00 AM - 4:00 PM<br />Sun: Closed</p>
+            </div>
+        </div>
+        <div class="map-container">
+            <p>Map placeholder - Replace with Google Maps embed</p>
+                </div>
+            </div>
+        </section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+            <div>
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="navbar-logo">B&B</div>
+                    <span class="navbar-title" style="color: white;">Cabinet Dentaire B&B</span>
+                    </div>
+                </div>
+            <p class="footer-description">
+                    Your smile is our passion. We are committed to providing the highest quality dental care in a comfortable and modern environment.
+                </p>
+            </div>
+            <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="#home" class="footer-link">Home</a></li>
+                <li><a href="#services" class="footer-link">Services</a></li>
+                <li><a href="#clinic-gallery" class="footer-link">Our Clinic</a></li>
+                <li><a href="#doctors" class="footer-link">Doctors</a></li>
+                <li><a href="#contact" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+            <h4 class="footer-heading">Contact Info</h4>
+            <ul class="footer-links">
+                <li>123 Dental Street</li>
+                <li>Smileville, 12345</li>
+                    <li>(123) 456-7890</li>
+                    <li>contact@cabinetbb.com</li>
+                </ul>
+            </div>
+        </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Cabinet Dentaire B&B. All rights reserved.</p>
+        </div>
+    </footer>
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile menu toggle
+    const navbarToggle = document.getElementById('navbarToggle');
+    const navbarMobile = document.getElementById('navbarMobile');
+    
+    if (navbarToggle && navbarMobile) {
+        navbarToggle.addEventListener('click', function() {
+            navbarMobile.classList.toggle('active');
+            const icon = navbarToggle.querySelector('.material-symbols-outlined');
+            if (navbarMobile.classList.contains('active')) {
+                icon.textContent = 'close';
+            } else {
+                icon.textContent = 'menu';
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        navbarMobile.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navbarMobile.classList.remove('active');
+                const icon = navbarToggle.querySelector('.material-symbols-outlined');
+                icon.textContent = 'menu';
+            });
+        });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Form submission
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Appointment request submitted! We will contact you soon.');
+        this.reset();
+    });
+
+    // Set minimum date to today
+    const dateInput = document.getElementById('Date');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    }
+</script>

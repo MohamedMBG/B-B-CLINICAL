@@ -1,0 +1,922 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ManagementModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Administrateur">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Consultation">
+          <Key>
+            <PropertyRef Name="IdConsultation" />
+          </Key>
+          <Property Name="IdConsultation" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Date" Type="date" />
+          <Property Name="Notes" Type="nvarchar(max)" />
+          <Property Name="RendezVousId" Type="int" Nullable="false" />
+          <Property Name="MedecinId" Type="int" Nullable="false" />
+          <Property Name="DossierMedicalId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DossierMedical">
+          <Key>
+            <PropertyRef Name="IdDossier" />
+          </Key>
+          <Property Name="IdDossier" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PatientId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Horaire">
+          <Key>
+            <PropertyRef Name="IdHoraire" />
+          </Key>
+          <Property Name="IdHoraire" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="JoursTravail" Type="nvarchar(max)" />
+          <Property Name="HeuresTravail" Type="nvarchar(max)" />
+          <Property Name="Vacations" Type="nvarchar(max)" />
+          <Property Name="MedecinId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Laboratoire">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="int" Nullable="false" />
+          <Property Name="Nom" Type="nvarchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Medecin">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="int" Nullable="false" />
+          <Property Name="Specialite" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Patient">
+          <Key>
+            <PropertyRef Name="IdPatient" />
+          </Key>
+          <Property Name="IdPatient" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nom" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Prenom" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Adresse" Type="nvarchar" MaxLength="200" />
+          <Property Name="Telephone" Type="nvarchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="150" />
+          <Property Name="DateNaissance" Type="date" />
+          <Property Name="AntecedentsMedicaux" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Personnel">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nom" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Prenom" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="PasswordHash" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="TypeUtilisateur" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Prescription">
+          <Key>
+            <PropertyRef Name="IdPrescription" />
+          </Key>
+          <Property Name="IdPrescription" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Date" Type="date" />
+          <Property Name="Medicaments" Type="nvarchar(max)" />
+          <Property Name="ConsultationId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RendezVous">
+          <Key>
+            <PropertyRef Name="IdRDV" />
+          </Key>
+          <Property Name="IdRDV" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DateHeure" Type="datetime" Nullable="false" />
+          <Property Name="Motif" Type="nvarchar" MaxLength="200" />
+          <Property Name="Statut" Type="nvarchar" MaxLength="50" />
+          <Property Name="PatientId" Type="int" Nullable="false" />
+          <Property Name="MedecinId" Type="int" Nullable="false" />
+          <Property Name="SecretaireId" Type="int" />
+        </EntityType>
+        <EntityType Name="ResultatExamen">
+          <Key>
+            <PropertyRef Name="IdResultat" />
+          </Key>
+          <Property Name="IdResultat" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Date" Type="date" />
+          <Property Name="TypeExamen" Type="nvarchar" MaxLength="150" />
+          <Property Name="Resultat" Type="nvarchar(max)" />
+          <Property Name="DossierMedicalId" Type="int" Nullable="false" />
+          <Property Name="LaboratoireId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Secretaire">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Administr__IdPer__3E52440B">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1" />
+          <End Role="Administrateur" Type="Self.Administrateur" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Administrateur">
+              <PropertyRef Name="IdPersonnel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Consultat__Dossi__5629CD9C">
+          <End Role="DossierMedical" Type="Self.DossierMedical" Multiplicity="1" />
+          <End Role="Consultation" Type="Self.Consultation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DossierMedical">
+              <PropertyRef Name="IdDossier" />
+            </Principal>
+            <Dependent Role="Consultation">
+              <PropertyRef Name="DossierMedicalId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Consultat__Medec__5535A963">
+          <End Role="Medecin" Type="Self.Medecin" Multiplicity="1" />
+          <End Role="Consultation" Type="Self.Consultation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Medecin">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Consultation">
+              <PropertyRef Name="MedecinId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Consultat__Rende__5441852A">
+          <End Role="RendezVous" Type="Self.RendezVous" Multiplicity="1" />
+          <End Role="Consultation" Type="Self.Consultation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RendezVous">
+              <PropertyRef Name="IdRDV" />
+            </Principal>
+            <Dependent Role="Consultation">
+              <PropertyRef Name="RendezVousId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DossierMe__Patie__46E78A0C">
+          <End Role="Patient" Type="Self.Patient" Multiplicity="1" />
+          <End Role="DossierMedical" Type="Self.DossierMedical" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Patient">
+              <PropertyRef Name="IdPatient" />
+            </Principal>
+            <Dependent Role="DossierMedical">
+              <PropertyRef Name="PatientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horaire__Medecin__5BE2A6F2">
+          <End Role="Medecin" Type="Self.Medecin" Multiplicity="1" />
+          <End Role="Horaire" Type="Self.Horaire" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Medecin">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Horaire">
+              <PropertyRef Name="MedecinId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Laboratoi__IdPer__4BAC3F29">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1" />
+          <End Role="Laboratoire" Type="Self.Laboratoire" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Laboratoire">
+              <PropertyRef Name="IdPersonnel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Medecin__IdPerso__412EB0B6">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1" />
+          <End Role="Medecin" Type="Self.Medecin" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Medecin">
+              <PropertyRef Name="IdPersonnel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Prescript__Consu__59063A47">
+          <End Role="Consultation" Type="Self.Consultation" Multiplicity="1" />
+          <End Role="Prescription" Type="Self.Prescription" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Consultation">
+              <PropertyRef Name="IdConsultation" />
+            </Principal>
+            <Dependent Role="Prescription">
+              <PropertyRef Name="ConsultationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RendezVou__Medec__4F7CD00D">
+          <End Role="Medecin" Type="Self.Medecin" Multiplicity="1" />
+          <End Role="RendezVous" Type="Self.RendezVous" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Medecin">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="RendezVous">
+              <PropertyRef Name="MedecinId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RendezVou__Patie__4E88ABD4">
+          <End Role="Patient" Type="Self.Patient" Multiplicity="1" />
+          <End Role="RendezVous" Type="Self.RendezVous" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Patient">
+              <PropertyRef Name="IdPatient" />
+            </Principal>
+            <Dependent Role="RendezVous">
+              <PropertyRef Name="PatientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RendezVou__Secre__5070F446">
+          <End Role="Secretaire" Type="Self.Secretaire" Multiplicity="0..1" />
+          <End Role="RendezVous" Type="Self.RendezVous" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Secretaire">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="RendezVous">
+              <PropertyRef Name="SecretaireId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ResultatE__Dossi__5EBF139D">
+          <End Role="DossierMedical" Type="Self.DossierMedical" Multiplicity="1" />
+          <End Role="ResultatExamen" Type="Self.ResultatExamen" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DossierMedical">
+              <PropertyRef Name="IdDossier" />
+            </Principal>
+            <Dependent Role="ResultatExamen">
+              <PropertyRef Name="DossierMedicalId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ResultatE__Labor__5FB337D6">
+          <End Role="Laboratoire" Type="Self.Laboratoire" Multiplicity="1" />
+          <End Role="ResultatExamen" Type="Self.ResultatExamen" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Laboratoire">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="ResultatExamen">
+              <PropertyRef Name="LaboratoireId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Secretair__IdPer__3B75D760">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1" />
+          <End Role="Secretaire" Type="Self.Secretaire" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Secretaire">
+              <PropertyRef Name="IdPersonnel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ManagementModelStoreContainer">
+          <EntitySet Name="Administrateur" EntityType="Self.Administrateur" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Consultation" EntityType="Self.Consultation" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DossierMedical" EntityType="Self.DossierMedical" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Horaire" EntityType="Self.Horaire" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Laboratoire" EntityType="Self.Laboratoire" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Medecin" EntityType="Self.Medecin" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Patient" EntityType="Self.Patient" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Personnel" EntityType="Self.Personnel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Prescription" EntityType="Self.Prescription" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RendezVous" EntityType="Self.RendezVous" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ResultatExamen" EntityType="Self.ResultatExamen" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Secretaire" EntityType="Self.Secretaire" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Administr__IdPer__3E52440B" Association="Self.FK__Administr__IdPer__3E52440B">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="Administrateur" EntitySet="Administrateur" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Consultat__Dossi__5629CD9C" Association="Self.FK__Consultat__Dossi__5629CD9C">
+            <End Role="DossierMedical" EntitySet="DossierMedical" />
+            <End Role="Consultation" EntitySet="Consultation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Consultat__Medec__5535A963" Association="Self.FK__Consultat__Medec__5535A963">
+            <End Role="Medecin" EntitySet="Medecin" />
+            <End Role="Consultation" EntitySet="Consultation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Consultat__Rende__5441852A" Association="Self.FK__Consultat__Rende__5441852A">
+            <End Role="RendezVous" EntitySet="RendezVous" />
+            <End Role="Consultation" EntitySet="Consultation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DossierMe__Patie__46E78A0C" Association="Self.FK__DossierMe__Patie__46E78A0C">
+            <End Role="Patient" EntitySet="Patient" />
+            <End Role="DossierMedical" EntitySet="DossierMedical" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horaire__Medecin__5BE2A6F2" Association="Self.FK__Horaire__Medecin__5BE2A6F2">
+            <End Role="Medecin" EntitySet="Medecin" />
+            <End Role="Horaire" EntitySet="Horaire" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Laboratoi__IdPer__4BAC3F29" Association="Self.FK__Laboratoi__IdPer__4BAC3F29">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="Laboratoire" EntitySet="Laboratoire" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Medecin__IdPerso__412EB0B6" Association="Self.FK__Medecin__IdPerso__412EB0B6">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="Medecin" EntitySet="Medecin" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Prescript__Consu__59063A47" Association="Self.FK__Prescript__Consu__59063A47">
+            <End Role="Consultation" EntitySet="Consultation" />
+            <End Role="Prescription" EntitySet="Prescription" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RendezVou__Medec__4F7CD00D" Association="Self.FK__RendezVou__Medec__4F7CD00D">
+            <End Role="Medecin" EntitySet="Medecin" />
+            <End Role="RendezVous" EntitySet="RendezVous" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RendezVou__Patie__4E88ABD4" Association="Self.FK__RendezVou__Patie__4E88ABD4">
+            <End Role="Patient" EntitySet="Patient" />
+            <End Role="RendezVous" EntitySet="RendezVous" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RendezVou__Secre__5070F446" Association="Self.FK__RendezVou__Secre__5070F446">
+            <End Role="Secretaire" EntitySet="Secretaire" />
+            <End Role="RendezVous" EntitySet="RendezVous" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ResultatE__Dossi__5EBF139D" Association="Self.FK__ResultatE__Dossi__5EBF139D">
+            <End Role="DossierMedical" EntitySet="DossierMedical" />
+            <End Role="ResultatExamen" EntitySet="ResultatExamen" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ResultatE__Labor__5FB337D6" Association="Self.FK__ResultatE__Labor__5FB337D6">
+            <End Role="Laboratoire" EntitySet="Laboratoire" />
+            <End Role="ResultatExamen" EntitySet="ResultatExamen" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Secretair__IdPer__3B75D760" Association="Self.FK__Secretair__IdPer__3B75D760">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="Secretaire" EntitySet="Secretaire" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ManagementModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Administrateur">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Personnel" Relationship="Self.FK__Administr__IdPer__3E52440B" FromRole="Administrateur" ToRole="Personnel" />
+        </EntityType>
+        <EntityType Name="Consultation">
+          <Key>
+            <PropertyRef Name="IdConsultation" />
+          </Key>
+          <Property Name="IdConsultation" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Date" Type="DateTime" Precision="0" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RendezVousId" Type="Int32" Nullable="false" />
+          <Property Name="MedecinId" Type="Int32" Nullable="false" />
+          <Property Name="DossierMedicalId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="DossierMedical" Relationship="Self.FK__Consultat__Dossi__5629CD9C" FromRole="Consultation" ToRole="DossierMedical" />
+          <NavigationProperty Name="Medecin" Relationship="Self.FK__Consultat__Medec__5535A963" FromRole="Consultation" ToRole="Medecin" />
+          <NavigationProperty Name="RendezVou" Relationship="Self.FK__Consultat__Rende__5441852A" FromRole="Consultation" ToRole="RendezVous" />
+          <NavigationProperty Name="Prescriptions" Relationship="Self.FK__Prescript__Consu__59063A47" FromRole="Consultation" ToRole="Prescription" />
+        </EntityType>
+        <EntityType Name="DossierMedical">
+          <Key>
+            <PropertyRef Name="IdDossier" />
+          </Key>
+          <Property Name="IdDossier" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PatientId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Consultations" Relationship="Self.FK__Consultat__Dossi__5629CD9C" FromRole="DossierMedical" ToRole="Consultation" />
+          <NavigationProperty Name="Patient" Relationship="Self.FK__DossierMe__Patie__46E78A0C" FromRole="DossierMedical" ToRole="Patient" />
+          <NavigationProperty Name="ResultatExamen" Relationship="Self.FK__ResultatE__Dossi__5EBF139D" FromRole="DossierMedical" ToRole="ResultatExamen" />
+        </EntityType>
+        <EntityType Name="Horaire">
+          <Key>
+            <PropertyRef Name="IdHoraire" />
+          </Key>
+          <Property Name="IdHoraire" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="JoursTravail" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HeuresTravail" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Vacations" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MedecinId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Medecin" Relationship="Self.FK__Horaire__Medecin__5BE2A6F2" FromRole="Horaire" ToRole="Medecin" />
+        </EntityType>
+        <EntityType Name="Laboratoire">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="Int32" Nullable="false" />
+          <Property Name="Nom" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Personnel" Relationship="Self.FK__Laboratoi__IdPer__4BAC3F29" FromRole="Laboratoire" ToRole="Personnel" />
+          <NavigationProperty Name="ResultatExamen" Relationship="Self.FK__ResultatE__Labor__5FB337D6" FromRole="Laboratoire" ToRole="ResultatExamen" />
+        </EntityType>
+        <EntityType Name="Medecin">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="Int32" Nullable="false" />
+          <Property Name="Specialite" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Consultations" Relationship="Self.FK__Consultat__Medec__5535A963" FromRole="Medecin" ToRole="Consultation" />
+          <NavigationProperty Name="Horaires" Relationship="Self.FK__Horaire__Medecin__5BE2A6F2" FromRole="Medecin" ToRole="Horaire" />
+          <NavigationProperty Name="Personnel" Relationship="Self.FK__Medecin__IdPerso__412EB0B6" FromRole="Medecin" ToRole="Personnel" />
+          <NavigationProperty Name="RendezVous" Relationship="Self.FK__RendezVou__Medec__4F7CD00D" FromRole="Medecin" ToRole="RendezVous" />
+        </EntityType>
+        <EntityType Name="Patient">
+          <Key>
+            <PropertyRef Name="IdPatient" />
+          </Key>
+          <Property Name="IdPatient" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nom" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Prenom" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Adresse" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Telephone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="DateNaissance" Type="DateTime" Precision="0" />
+          <Property Name="AntecedentsMedicaux" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DossierMedicals" Relationship="Self.FK__DossierMe__Patie__46E78A0C" FromRole="Patient" ToRole="DossierMedical" />
+          <NavigationProperty Name="RendezVous" Relationship="Self.FK__RendezVou__Patie__4E88ABD4" FromRole="Patient" ToRole="RendezVous" />
+        </EntityType>
+        <EntityType Name="Personnel">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nom" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Prenom" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PasswordHash" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TypeUtilisateur" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Administrateur" Relationship="Self.FK__Administr__IdPer__3E52440B" FromRole="Personnel" ToRole="Administrateur" />
+          <NavigationProperty Name="Laboratoire" Relationship="Self.FK__Laboratoi__IdPer__4BAC3F29" FromRole="Personnel" ToRole="Laboratoire" />
+          <NavigationProperty Name="Medecin" Relationship="Self.FK__Medecin__IdPerso__412EB0B6" FromRole="Personnel" ToRole="Medecin" />
+          <NavigationProperty Name="Secretaire" Relationship="Self.FK__Secretair__IdPer__3B75D760" FromRole="Personnel" ToRole="Secretaire" />
+        </EntityType>
+        <EntityType Name="Prescription">
+          <Key>
+            <PropertyRef Name="IdPrescription" />
+          </Key>
+          <Property Name="IdPrescription" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Date" Type="DateTime" Precision="0" />
+          <Property Name="Medicaments" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ConsultationId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Consultation" Relationship="Self.FK__Prescript__Consu__59063A47" FromRole="Prescription" ToRole="Consultation" />
+        </EntityType>
+        <EntityType Name="RendezVou">
+          <Key>
+            <PropertyRef Name="IdRDV" />
+          </Key>
+          <Property Name="IdRDV" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DateHeure" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Motif" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Statut" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PatientId" Type="Int32" Nullable="false" />
+          <Property Name="MedecinId" Type="Int32" Nullable="false" />
+          <Property Name="SecretaireId" Type="Int32" />
+          <NavigationProperty Name="Consultations" Relationship="Self.FK__Consultat__Rende__5441852A" FromRole="RendezVous" ToRole="Consultation" />
+          <NavigationProperty Name="Medecin" Relationship="Self.FK__RendezVou__Medec__4F7CD00D" FromRole="RendezVous" ToRole="Medecin" />
+          <NavigationProperty Name="Patient" Relationship="Self.FK__RendezVou__Patie__4E88ABD4" FromRole="RendezVous" ToRole="Patient" />
+          <NavigationProperty Name="Secretaire" Relationship="Self.FK__RendezVou__Secre__5070F446" FromRole="RendezVous" ToRole="Secretaire" />
+        </EntityType>
+        <EntityType Name="ResultatExaman">
+          <Key>
+            <PropertyRef Name="IdResultat" />
+          </Key>
+          <Property Name="IdResultat" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Date" Type="DateTime" Precision="0" />
+          <Property Name="TypeExamen" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Resultat" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DossierMedicalId" Type="Int32" Nullable="false" />
+          <Property Name="LaboratoireId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="DossierMedical" Relationship="Self.FK__ResultatE__Dossi__5EBF139D" FromRole="ResultatExamen" ToRole="DossierMedical" />
+          <NavigationProperty Name="Laboratoire" Relationship="Self.FK__ResultatE__Labor__5FB337D6" FromRole="ResultatExamen" ToRole="Laboratoire" />
+        </EntityType>
+        <EntityType Name="Secretaire">
+          <Key>
+            <PropertyRef Name="IdPersonnel" />
+          </Key>
+          <Property Name="IdPersonnel" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Personnel" Relationship="Self.FK__Secretair__IdPer__3B75D760" FromRole="Secretaire" ToRole="Personnel" />
+          <NavigationProperty Name="RendezVous" Relationship="Self.FK__RendezVou__Secre__5070F446" FromRole="Secretaire" ToRole="RendezVous" />
+        </EntityType>
+        <Association Name="FK__Administr__IdPer__3E52440B">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1" />
+          <End Role="Administrateur" Type="Self.Administrateur" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Administrateur">
+              <PropertyRef Name="IdPersonnel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Consultat__Dossi__5629CD9C">
+          <End Role="DossierMedical" Type="Self.DossierMedical" Multiplicity="1" />
+          <End Role="Consultation" Type="Self.Consultation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DossierMedical">
+              <PropertyRef Name="IdDossier" />
+            </Principal>
+            <Dependent Role="Consultation">
+              <PropertyRef Name="DossierMedicalId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Consultat__Medec__5535A963">
+          <End Role="Medecin" Type="Self.Medecin" Multiplicity="1" />
+          <End Role="Consultation" Type="Self.Consultation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Medecin">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Consultation">
+              <PropertyRef Name="MedecinId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Consultat__Rende__5441852A">
+          <End Role="RendezVous" Type="Self.RendezVou" Multiplicity="1" />
+          <End Role="Consultation" Type="Self.Consultation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RendezVous">
+              <PropertyRef Name="IdRDV" />
+            </Principal>
+            <Dependent Role="Consultation">
+              <PropertyRef Name="RendezVousId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Prescript__Consu__59063A47">
+          <End Role="Consultation" Type="Self.Consultation" Multiplicity="1" />
+          <End Role="Prescription" Type="Self.Prescription" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Consultation">
+              <PropertyRef Name="IdConsultation" />
+            </Principal>
+            <Dependent Role="Prescription">
+              <PropertyRef Name="ConsultationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DossierMe__Patie__46E78A0C">
+          <End Role="Patient" Type="Self.Patient" Multiplicity="1" />
+          <End Role="DossierMedical" Type="Self.DossierMedical" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Patient">
+              <PropertyRef Name="IdPatient" />
+            </Principal>
+            <Dependent Role="DossierMedical">
+              <PropertyRef Name="PatientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ResultatE__Dossi__5EBF139D">
+          <End Role="DossierMedical" Type="Self.DossierMedical" Multiplicity="1" />
+          <End Role="ResultatExamen" Type="Self.ResultatExaman" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DossierMedical">
+              <PropertyRef Name="IdDossier" />
+            </Principal>
+            <Dependent Role="ResultatExamen">
+              <PropertyRef Name="DossierMedicalId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horaire__Medecin__5BE2A6F2">
+          <End Role="Medecin" Type="Self.Medecin" Multiplicity="1" />
+          <End Role="Horaire" Type="Self.Horaire" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Medecin">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Horaire">
+              <PropertyRef Name="MedecinId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Laboratoi__IdPer__4BAC3F29">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1" />
+          <End Role="Laboratoire" Type="Self.Laboratoire" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Laboratoire">
+              <PropertyRef Name="IdPersonnel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ResultatE__Labor__5FB337D6">
+          <End Role="Laboratoire" Type="Self.Laboratoire" Multiplicity="1" />
+          <End Role="ResultatExamen" Type="Self.ResultatExaman" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Laboratoire">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="ResultatExamen">
+              <PropertyRef Name="LaboratoireId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Medecin__IdPerso__412EB0B6">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1" />
+          <End Role="Medecin" Type="Self.Medecin" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Medecin">
+              <PropertyRef Name="IdPersonnel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RendezVou__Medec__4F7CD00D">
+          <End Role="Medecin" Type="Self.Medecin" Multiplicity="1" />
+          <End Role="RendezVous" Type="Self.RendezVou" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Medecin">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="RendezVous">
+              <PropertyRef Name="MedecinId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RendezVou__Patie__4E88ABD4">
+          <End Role="Patient" Type="Self.Patient" Multiplicity="1" />
+          <End Role="RendezVous" Type="Self.RendezVou" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Patient">
+              <PropertyRef Name="IdPatient" />
+            </Principal>
+            <Dependent Role="RendezVous">
+              <PropertyRef Name="PatientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Secretair__IdPer__3B75D760">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1" />
+          <End Role="Secretaire" Type="Self.Secretaire" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="Secretaire">
+              <PropertyRef Name="IdPersonnel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RendezVou__Secre__5070F446">
+          <End Role="Secretaire" Type="Self.Secretaire" Multiplicity="0..1" />
+          <End Role="RendezVous" Type="Self.RendezVou" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Secretaire">
+              <PropertyRef Name="IdPersonnel" />
+            </Principal>
+            <Dependent Role="RendezVous">
+              <PropertyRef Name="SecretaireId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ManagementEntities2" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Administrateurs" EntityType="Self.Administrateur" />
+          <EntitySet Name="Consultations" EntityType="Self.Consultation" />
+          <EntitySet Name="DossierMedicals" EntityType="Self.DossierMedical" />
+          <EntitySet Name="Horaires" EntityType="Self.Horaire" />
+          <EntitySet Name="Laboratoires" EntityType="Self.Laboratoire" />
+          <EntitySet Name="Medecins" EntityType="Self.Medecin" />
+          <EntitySet Name="Patients" EntityType="Self.Patient" />
+          <EntitySet Name="Personnels" EntityType="Self.Personnel" />
+          <EntitySet Name="Prescriptions" EntityType="Self.Prescription" />
+          <EntitySet Name="RendezVous" EntityType="Self.RendezVou" />
+          <EntitySet Name="ResultatExamen" EntityType="Self.ResultatExaman" />
+          <EntitySet Name="Secretaires" EntityType="Self.Secretaire" />
+          <AssociationSet Name="FK__Administr__IdPer__3E52440B" Association="Self.FK__Administr__IdPer__3E52440B">
+            <End Role="Personnel" EntitySet="Personnels" />
+            <End Role="Administrateur" EntitySet="Administrateurs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Consultat__Dossi__5629CD9C" Association="Self.FK__Consultat__Dossi__5629CD9C">
+            <End Role="DossierMedical" EntitySet="DossierMedicals" />
+            <End Role="Consultation" EntitySet="Consultations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Consultat__Medec__5535A963" Association="Self.FK__Consultat__Medec__5535A963">
+            <End Role="Medecin" EntitySet="Medecins" />
+            <End Role="Consultation" EntitySet="Consultations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Consultat__Rende__5441852A" Association="Self.FK__Consultat__Rende__5441852A">
+            <End Role="RendezVous" EntitySet="RendezVous" />
+            <End Role="Consultation" EntitySet="Consultations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Prescript__Consu__59063A47" Association="Self.FK__Prescript__Consu__59063A47">
+            <End Role="Consultation" EntitySet="Consultations" />
+            <End Role="Prescription" EntitySet="Prescriptions" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DossierMe__Patie__46E78A0C" Association="Self.FK__DossierMe__Patie__46E78A0C">
+            <End Role="Patient" EntitySet="Patients" />
+            <End Role="DossierMedical" EntitySet="DossierMedicals" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ResultatE__Dossi__5EBF139D" Association="Self.FK__ResultatE__Dossi__5EBF139D">
+            <End Role="DossierMedical" EntitySet="DossierMedicals" />
+            <End Role="ResultatExamen" EntitySet="ResultatExamen" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horaire__Medecin__5BE2A6F2" Association="Self.FK__Horaire__Medecin__5BE2A6F2">
+            <End Role="Medecin" EntitySet="Medecins" />
+            <End Role="Horaire" EntitySet="Horaires" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Laboratoi__IdPer__4BAC3F29" Association="Self.FK__Laboratoi__IdPer__4BAC3F29">
+            <End Role="Personnel" EntitySet="Personnels" />
+            <End Role="Laboratoire" EntitySet="Laboratoires" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ResultatE__Labor__5FB337D6" Association="Self.FK__ResultatE__Labor__5FB337D6">
+            <End Role="Laboratoire" EntitySet="Laboratoires" />
+            <End Role="ResultatExamen" EntitySet="ResultatExamen" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Medecin__IdPerso__412EB0B6" Association="Self.FK__Medecin__IdPerso__412EB0B6">
+            <End Role="Personnel" EntitySet="Personnels" />
+            <End Role="Medecin" EntitySet="Medecins" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RendezVou__Medec__4F7CD00D" Association="Self.FK__RendezVou__Medec__4F7CD00D">
+            <End Role="Medecin" EntitySet="Medecins" />
+            <End Role="RendezVous" EntitySet="RendezVous" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RendezVou__Patie__4E88ABD4" Association="Self.FK__RendezVou__Patie__4E88ABD4">
+            <End Role="Patient" EntitySet="Patients" />
+            <End Role="RendezVous" EntitySet="RendezVous" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Secretair__IdPer__3B75D760" Association="Self.FK__Secretair__IdPer__3B75D760">
+            <End Role="Personnel" EntitySet="Personnels" />
+            <End Role="Secretaire" EntitySet="Secretaires" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RendezVou__Secre__5070F446" Association="Self.FK__RendezVou__Secre__5070F446">
+            <End Role="Secretaire" EntitySet="Secretaires" />
+            <End Role="RendezVous" EntitySet="RendezVous" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ManagementModelStoreContainer" CdmEntityContainer="ManagementEntities2">
+          <EntitySetMapping Name="Administrateurs">
+            <EntityTypeMapping TypeName="ManagementModel.Administrateur">
+              <MappingFragment StoreEntitySet="Administrateur">
+                <ScalarProperty Name="IdPersonnel" ColumnName="IdPersonnel" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Consultations">
+            <EntityTypeMapping TypeName="ManagementModel.Consultation">
+              <MappingFragment StoreEntitySet="Consultation">
+                <ScalarProperty Name="IdConsultation" ColumnName="IdConsultation" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="RendezVousId" ColumnName="RendezVousId" />
+                <ScalarProperty Name="MedecinId" ColumnName="MedecinId" />
+                <ScalarProperty Name="DossierMedicalId" ColumnName="DossierMedicalId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DossierMedicals">
+            <EntityTypeMapping TypeName="ManagementModel.DossierMedical">
+              <MappingFragment StoreEntitySet="DossierMedical">
+                <ScalarProperty Name="IdDossier" ColumnName="IdDossier" />
+                <ScalarProperty Name="PatientId" ColumnName="PatientId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Horaires">
+            <EntityTypeMapping TypeName="ManagementModel.Horaire">
+              <MappingFragment StoreEntitySet="Horaire">
+                <ScalarProperty Name="IdHoraire" ColumnName="IdHoraire" />
+                <ScalarProperty Name="JoursTravail" ColumnName="JoursTravail" />
+                <ScalarProperty Name="HeuresTravail" ColumnName="HeuresTravail" />
+                <ScalarProperty Name="Vacations" ColumnName="Vacations" />
+                <ScalarProperty Name="MedecinId" ColumnName="MedecinId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Laboratoires">
+            <EntityTypeMapping TypeName="ManagementModel.Laboratoire">
+              <MappingFragment StoreEntitySet="Laboratoire">
+                <ScalarProperty Name="IdPersonnel" ColumnName="IdPersonnel" />
+                <ScalarProperty Name="Nom" ColumnName="Nom" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Medecins">
+            <EntityTypeMapping TypeName="ManagementModel.Medecin">
+              <MappingFragment StoreEntitySet="Medecin">
+                <ScalarProperty Name="IdPersonnel" ColumnName="IdPersonnel" />
+                <ScalarProperty Name="Specialite" ColumnName="Specialite" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Patients">
+            <EntityTypeMapping TypeName="ManagementModel.Patient">
+              <MappingFragment StoreEntitySet="Patient">
+                <ScalarProperty Name="IdPatient" ColumnName="IdPatient" />
+                <ScalarProperty Name="Nom" ColumnName="Nom" />
+                <ScalarProperty Name="Prenom" ColumnName="Prenom" />
+                <ScalarProperty Name="Adresse" ColumnName="Adresse" />
+                <ScalarProperty Name="Telephone" ColumnName="Telephone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="DateNaissance" ColumnName="DateNaissance" />
+                <ScalarProperty Name="AntecedentsMedicaux" ColumnName="AntecedentsMedicaux" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Personnels">
+            <EntityTypeMapping TypeName="ManagementModel.Personnel">
+              <MappingFragment StoreEntitySet="Personnel">
+                <ScalarProperty Name="IdPersonnel" ColumnName="IdPersonnel" />
+                <ScalarProperty Name="Nom" ColumnName="Nom" />
+                <ScalarProperty Name="Prenom" ColumnName="Prenom" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="TypeUtilisateur" ColumnName="TypeUtilisateur" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Prescriptions">
+            <EntityTypeMapping TypeName="ManagementModel.Prescription">
+              <MappingFragment StoreEntitySet="Prescription">
+                <ScalarProperty Name="IdPrescription" ColumnName="IdPrescription" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Medicaments" ColumnName="Medicaments" />
+                <ScalarProperty Name="ConsultationId" ColumnName="ConsultationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RendezVous">
+            <EntityTypeMapping TypeName="ManagementModel.RendezVou">
+              <MappingFragment StoreEntitySet="RendezVous">
+                <ScalarProperty Name="IdRDV" ColumnName="IdRDV" />
+                <ScalarProperty Name="DateHeure" ColumnName="DateHeure" />
+                <ScalarProperty Name="Motif" ColumnName="Motif" />
+                <ScalarProperty Name="Statut" ColumnName="Statut" />
+                <ScalarProperty Name="PatientId" ColumnName="PatientId" />
+                <ScalarProperty Name="MedecinId" ColumnName="MedecinId" />
+                <ScalarProperty Name="SecretaireId" ColumnName="SecretaireId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ResultatExamen">
+            <EntityTypeMapping TypeName="ManagementModel.ResultatExaman">
+              <MappingFragment StoreEntitySet="ResultatExamen">
+                <ScalarProperty Name="IdResultat" ColumnName="IdResultat" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="TypeExamen" ColumnName="TypeExamen" />
+                <ScalarProperty Name="Resultat" ColumnName="Resultat" />
+                <ScalarProperty Name="DossierMedicalId" ColumnName="DossierMedicalId" />
+                <ScalarProperty Name="LaboratoireId" ColumnName="LaboratoireId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Secretaires">
+            <EntityTypeMapping TypeName="ManagementModel.Secretaire">
+              <MappingFragment StoreEntitySet="Secretaire">
+                <ScalarProperty Name="IdPersonnel" ColumnName="IdPersonnel" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

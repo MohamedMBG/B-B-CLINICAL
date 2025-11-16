@@ -1,0 +1,133 @@
+﻿@{
+    var appName = "Clinique B&B";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - @appName</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @RenderSection("Styles", required: false)
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: #f5f7fb;
+        }
+
+        .navbar-clinic {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: .03em;
+        }
+
+            .navbar-brand span {
+                font-weight: 400;
+                font-size: .85rem;
+                opacity: .8;
+            }
+
+        /* Remove default padding from body-content to allow full-width sections */
+        .body-content {
+            padding-top: 0;
+            margin: 0;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+            /* Ensure sections can go full width */
+            .body-content > div[class*="hero"],
+            .body-content > div[class*="stats"] {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                width: 100%;
+            }
+
+        footer {
+            padding: 25px 0;
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        /* Fix for Bootstrap container margins on narrow viewports */
+        @@media (max-width: 575.98px) {
+            .body-content {
+                padding-top: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navbar - Hidden, using modern navbar from Index page instead -->
+    <!-- <nav class="navbar navbar-expand-sm navbar-dark bg-dark navbar-clinic fixed-top" style="display: none;">
+        <div class="container">
+            @Html.ActionLink(appName, "Index", "Home", null, new { @class = "navbar-brand" })
+            <button type="button"
+                    class="navbar-toggler"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                    <li class="nav-item">
+                        @Html.ActionLink("Accueil", "Index", "Home", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Index#doctors">Médecins</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Index#rdv">Prendre RDV</a>
+                    </li>
+                </ul>
+                <span class="navbar-text d-none d-md-inline">
+                    📞 +212 XX XX XX XX · Lun–Sam 08h–20h
+                </span>
+            </div>
+        </div>
+    </nav> -->
+
+    <!-- Main page content (full width) -->
+    <main class="body-content">
+        @RenderBody()
+    </main>
+
+    <!-- Footer - Hidden, using modern footer from Index page instead -->
+    <!-- <footer class="mt-4 bg-white" style="display: none;">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-1 mb-md-0">
+                &copy; @DateTime.Now.Year - @appName. Tous droits réservés.
+            </p>
+            <p class="mb-0">
+                <small>Cabinet médical · Gestion des rendez-vous & dossiers patients</small>
+            </p>
+        </div>
+    </footer> -->
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

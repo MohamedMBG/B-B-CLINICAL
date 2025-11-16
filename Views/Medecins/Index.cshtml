@@ -1,0 +1,91 @@
+﻿@model IEnumerable<B_B_CLINICAL.Models.Medecin>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    /* Animations */
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .body-content {
+        animation: fadeIn 0.5s ease;
+    }
+
+    .table {
+        animation: fadeInUp 0.6s ease;
+        animation-fill-mode: both;
+        animation-delay: 0.2s;
+    }
+
+    .table tr {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .table tr:hover {
+        background-color: #f8f9fa;
+        transform: translateX(4px);
+    }
+
+    h2 {
+        animation: fadeInUp 0.5s ease;
+    }
+
+    p {
+        animation: fadeInUp 0.5s ease;
+        animation-delay: 0.1s;
+        animation-fill-mode: both;
+    }
+</style>
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Specialite)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Personnel.Nom)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Specialite)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Personnel.Nom)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.IdPersonnel }) |
+            @Html.ActionLink("Details", "Details", new { id=item.IdPersonnel }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.IdPersonnel })
+        </td>
+    </tr>
+}
+
+</table>

@@ -1,0 +1,63 @@
+﻿@model IEnumerable<B_B_CLINICAL.Models.RendezVou>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.DateHeure)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Motif)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Statut)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Medecin.Specialite)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Patient.Nom)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Secretaire.IdPersonnel)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.DateHeure)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Motif)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Statut)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Medecin.Specialite)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Patient.Nom)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Secretaire.IdPersonnel)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.IdRDV }) |
+            @Html.ActionLink("Details", "Details", new { id=item.IdRDV }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.IdRDV })
+        </td>
+    </tr>
+}
+
+</table>

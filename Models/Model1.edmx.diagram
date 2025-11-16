@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6acc165b74484c03b5b1ffc5b20da055" Name="Diagram1" ZoomLevel="33">
+        <EntityTypeShape EntityType="ManagementModel.Administrateur" Width="1.5" PointX="3" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.Consultation" Width="1.5" PointX="8.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.DossierMedical" Width="1.5" PointX="3" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.Horaire" Width="1.5" PointX="5.25" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.Laboratoire" Width="1.5" PointX="3" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.Medecin" Width="1.5" PointX="3" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.Patient" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.Personnel" Width="1.5" PointX="0.75" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.Prescription" Width="1.5" PointX="10.5" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.RendezVou" Width="1.5" PointX="8.25" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.ResultatExaman" Width="1.5" PointX="5.25" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ManagementModel.Secretaire" Width="1.5" PointX="3" PointY="13.5" IsExpanded="true" />
+        <AssociationConnector Association="ManagementModel.FK__Administr__IdPer__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__Consultat__Dossi__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__Consultat__Medec__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__Consultat__Rende__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__Prescript__Consu__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__DossierMe__Patie__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__ResultatE__Dossi__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__Horaire__Medecin__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__Laboratoi__IdPer__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__ResultatE__Labor__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__Medecin__IdPerso__412EB0B6" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__RendezVou__Medec__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__RendezVou__Patie__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__Secretair__IdPer__3B75D760" ManuallyRouted="false" />
+        <AssociationConnector Association="ManagementModel.FK__RendezVou__Secre__5070F446" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

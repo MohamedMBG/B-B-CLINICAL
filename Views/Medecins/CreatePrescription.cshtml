@@ -1,0 +1,500 @@
+@{
+    ViewBag.Title = "Créer une Prescription - Cabinet Dentaire B&B";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    var patient = ViewBag.Patient as B_B_CLINICAL.Models.Patient;
+    var consultations = ViewBag.ConsultationId as System.Web.Mvc.SelectList;
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --primary: #1e40af;
+        --primary-light: #3b82f6;
+        --primary-dark: #1e3a8a;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+        --bg-white: #ffffff;
+        --bg-gray: #f8fafc;
+        --bg-light: #f1f5f9;
+        --success: #10b981;
+        --error: #ef4444;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--bg-gray);
+        color: var(--text-primary);
+        line-height: 1.6;
+    }
+
+    /* Animations */
+    @@keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @@keyframes shimmer {
+        0% {
+            background-position: -1000px 0;
+        }
+        100% {
+            background-position: 1000px 0;
+        }
+    }
+
+    .page-header {
+        background: var(--bg-white);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        animation: fadeInDown 0.6s ease;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        animation: slideInLeft 0.6s ease;
+    }
+
+    .btn-back {
+        padding: 0.5rem 1rem;
+        background: var(--bg-light);
+        color: var(--primary);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-back::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-back:hover::before {
+        left: 100%;
+    }
+
+    .btn-back:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .form-section {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        animation: scaleIn 0.6s ease;
+        animation-delay: 0.2s;
+        animation-fill-mode: both;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .form-section:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 0.75rem;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        border-radius: 2px;
+        animation: slideInLeft 0.6s ease;
+    }
+
+    .patient-info-card {
+        background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        animation: fadeInUp 0.6s ease;
+        animation-delay: 0.1s;
+        animation-fill-mode: both;
+        border: 1px solid var(--border);
+        transition: all 0.3s ease;
+    }
+
+    .patient-info-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .patient-name {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .patient-details {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+        animation: fadeInUp 0.6s ease;
+        animation-fill-mode: both;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.3s; }
+    .form-group:nth-child(2) { animation-delay: 0.4s; }
+    .form-group:nth-child(3) { animation-delay: 0.5s; }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        transition: color 0.3s ease;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-family: inherit;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: var(--bg-white);
+    }
+
+    .form-control:hover {
+        border-color: var(--primary-light);
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        transform: translateY(-1px);
+    }
+
+    .form-control:focus + .form-help {
+        color: var(--primary);
+    }
+
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .form-help {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+        transition: color 0.3s ease;
+    }
+
+    .btn-submit {
+        padding: 0.75rem 2rem;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(30, 64, 175, 0.2);
+    }
+
+    .btn-submit::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-submit:hover::before {
+        left: 100%;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+    }
+
+    .btn-submit:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(30, 64, 175, 0.2);
+    }
+
+    .btn-cancel {
+        padding: 0.75rem 2rem;
+        background: var(--bg-light);
+        color: var(--text-primary);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin-left: 1rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-cancel:hover {
+        background: var(--border);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .error-message {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--error);
+        padding: 1rem;
+        border-radius: 6px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid var(--error);
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .field-validation-error {
+        color: var(--error);
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+        display: block;
+        animation: fadeInUp 0.3s ease;
+    }
+
+    .action-buttons {
+        display: flex;
+        align-items: center;
+        margin-top: 2rem;
+        animation: fadeInUp 0.6s ease;
+        animation-delay: 0.6s;
+        animation-fill-mode: both;
+    }
+
+    /* Loading state */
+    .btn-submit.loading {
+        pointer-events: none;
+        opacity: 0.7;
+    }
+
+    .btn-submit.loading::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: 1rem;
+        width: 16px;
+        height: 16px;
+        margin-top: -8px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+    }
+
+    @@keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    @@media (max-width: 768px) {
+        .container {
+            padding: 1rem;
+        }
+
+        .page-header {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .btn-submit,
+        .btn-cancel {
+            width: 100%;
+            margin-left: 0;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title">Créer une Prescription</h1>
+    @Html.ActionLink("← Retour au Dashboard", "Dashboard", "Medecins", null, new { @class = "btn-back" })
+</div>
+
+<div class="container">
+    @if (patient != null)
+    {
+        <div class="patient-info-card">
+            <div class="patient-name">@patient.Nom @patient.Prenom</div>
+            <div class="patient-details">
+                <div>Téléphone: @(patient.Telephone ?? "N/A")</div>
+                <div>Email: @(patient.Email ?? "N/A")</div>
+            </div>
+        </div>
+    }
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="error-message">
+            @ViewBag.ErrorMessage
+        </div>
+    }
+
+    <div class="form-section">
+        <h2 class="section-title">Détails de la Prescription</h2>
+
+        @using (Html.BeginForm("CreatePrescription", "Medecins", FormMethod.Post, new { @class = "prescription-form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label class="form-label" for="ConsultationId">Consultation *</label>
+                @Html.DropDownList("ConsultationId", (SelectList)ViewBag.ConsultationId, "Sélectionner une consultation", new { @class = "form-control", required = "required" })
+                <span class="form-help">Sélectionnez la consultation associée à cette prescription</span>
+                @Html.ValidationMessage("ConsultationId", "", new { @class = "field-validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="Medicaments">Médicaments et Instructions *</label>
+                <textarea id="Medicaments" name="Medicaments" class="form-control" required placeholder="Entrez les médicaments prescrits, les dosages et les instructions d'utilisation..."></textarea>
+                <span class="form-help">Décrivez en détail les médicaments, dosages, fréquences et instructions spéciales</span>
+                @Html.ValidationMessage("Medicaments", "", new { @class = "field-validation-error" })
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="Date">Date de la Prescription</label>
+                <input type="datetime-local" id="Date" name="Date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                <span class="form-help">La date sera automatiquement définie à aujourd'hui si non spécifiée</span>
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="btn-submit">
+                    <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 0.5rem;">save</span>
+                    Enregistrer la Prescription
+                </button>
+                @Html.ActionLink("Annuler", "Dashboard", "Medecins", null, new { @class = "btn-cancel" })
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    // Add loading state to submit button
+    document.querySelector('.prescription-form').addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('.btn-submit');
+        submitBtn.classList.add('loading');
+        submitBtn.textContent = 'Enregistrement...';
+    });
+
+    // Add focus animation to form controls
+    document.querySelectorAll('.form-control').forEach(function(input) {
+        input.addEventListener('focus', function() {
+            this.closest('.form-group').querySelector('.form-label').style.color = 'var(--primary)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.closest('.form-group').querySelector('.form-label').style.color = 'var(--text-primary)';
+        });
+    });
+</script>
